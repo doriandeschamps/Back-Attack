@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#10172b">
+  <title>Back Attack — Kart Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="home" class="screen">
+      <div class="brand-mark">⚡</div>
+      <p class="eyebrow">ARCADE KART BATTLE</p>
+      <h1>BACK <span>ATTACK</span></h1>
+      <p class="sub">Protège ta cible. Vise celle des autres.</p>
+      <label class="field-label" for="playerName">TON PSEUDO</label>
+      <input id="playerName" maxlength="14" placeholder="Pilote" autocomplete="nickname">
+      <button id="createBtn" class="primary">Créer une partie</button>
+      <div class="join-row">
+        <input id="roomCode" maxlength="4" placeholder="CODE" aria-label="Code de salle">
+        <button id="joinBtn" class="secondary">Rejoindre</button>
+      </div>
+      <p id="homeMessage" class="message" aria-live="polite"></p>
+      <p class="hint">4 pilotes • 60 secondes • Bots automatiques</p>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <header class="hud">
+        <div class="hud-chip"><small>SALLE</small><strong id="hudCode">----</strong></div>
+        <div class="timer" id="timer">60</div>
+        <div class="hud-chip right"><small>EN COURSE</small><strong id="remaining">4 / 4</strong></div>
+      </header>
+      <div id="lobbyNotice" class="lobby-notice hidden">En attente des pilotes… Les bots arrivent dans quelques secondes.</div>
+      <canvas id="gameCanvas" width="900" height="700"></canvas>
+      <div class="controls">
+        <div class="dpad" aria-label="Commandes de direction">
+          <button class="dir up" data-dir="up" aria-label="Haut">▲</button>
+          <button class="dir left" data-dir="left" aria-label="Gauche">◀</button>
+          <button class="dir right" data-dir="right" aria-label="Droite">▶</button>
+          <button class="dir down" data-dir="down" aria-label="Bas">▼</button>
+        </div>
+        <button id="shootBtn" class="shoot"><span>●</span><b>TIRER</b></button>
+      </div>
+      <div id="spectator" class="spectator hidden">ÉLIMINÉ — MODE SPECTATEUR</div>
+      <section id="endPanel" class="end-panel hidden">
+        <p class="eyebrow">FIN DE LA MANCHE</p>
+        <h2 id="endTitle">Victoire !</h2>
+        <p id="endText"></p>
+        <button id="replayBtn" class="primary">Rejouer</button>
+        <button id="homeBtn" class="text-button">Retour à l'accueil</button>
+      </section>
+      <div id="toast" class="toast"></div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
